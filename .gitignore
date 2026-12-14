@@ -1,3 +1,6 @@
+# Keep this repository-local file out of GitHub
+.gitignore
+
 # Operating system metadata
 .DS_Store
 Thumbs.db

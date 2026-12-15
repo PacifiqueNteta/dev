@@ -711,18 +711,16 @@ section{ position: relative; }
 }
 .marquee-wrap{
   position: relative;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  overflow: visible;
 }
 .marquee-track{
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 60px;
-  width: max-content;
-  animation: marquee-scroll 28s linear infinite;
+  width: 100%;
 }
-.marquee-wrap:hover .marquee-track{ animation-play-state: paused; }
 @keyframes marquee-scroll{
   from{ transform: translateX(0); }
   to{ transform: translateX(-50%); }
@@ -762,6 +760,54 @@ section{ position: relative; }
   font-size: 1.3rem;
 }
 .platform-logo span.label{ font-size: .82rem; font-weight: 600; color: var(--gray-700); text-align: center; }
+.marquee-track .platform-logo:nth-child(n + 14){ display: none; }
+.marquee-controls{ display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.marquee-toggle{
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.marquee-toggle:hover{ background: var(--primary-lighter); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-wrap {
+    overflow: hidden;
+    perspective: 1100px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  }
+  .marquee-track {
+    width: max-content;
+    flex-wrap: nowrap;
+    justify-content: initial;
+    animation: marquee-scroll 28s linear infinite;
+  }
+  .marquee-wrap:hover .marquee-track,
+  .marquee-wrap.is-paused .marquee-track {
+    animation-play-state: paused;
+  }
+  .platform-logo {
+    transform: perspective(900px)
+      rotateY(var(--marquee-rotation, 0deg))
+      translateZ(var(--marquee-depth, 0px))
+      scale(var(--marquee-scale, 1));
+    opacity: var(--marquee-opacity, 1);
+    transform-origin: center;
+  }
+  .marquee-track .platform-logo:nth-child(n + 14) {
+    display: flex;
+  }
+  .marquee-toggle {
+    display: inline-flex;
+  }
+}
 
 /* ---------- 12. Pricing ---------- */
 .pricing{ padding: 110px 0; background: var(--white); }

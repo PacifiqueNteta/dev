@@ -17,6 +17,7 @@
     initContactForm();
     initBackToTop();
     initProjectFilter();
+    initPlatformMarquee();
 
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -492,6 +493,92 @@ form.addEventListener('submit', async (e) => {
           card.style.display = show ? '' : 'none';
         });
       });
+    });
+  }
+
+  /* ===== 3D edge treatment for the platform marquee ===== */
+  function initPlatformMarquee() {
+    const wrap = document.querySelector('.marquee-wrap');
+    const toggle = document.getElementById('marqueeToggle');
+    if (!wrap || !toggle || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+    const items = Array.from(wrap.querySelectorAll('.platform-logo'));
+    if (!items.length) return;
+
+    let isVisible = false;
+    let isPaused = false;
+    let isHovered = false;
+    let frameId = 0;
+
+    function update() {
+      frameId = 0;
+      if (!isVisible || isPaused || isHovered || document.hidden) return;
+
+      const wrapBounds = wrap.getBoundingClientRect();
+      const center = wrapBounds.left + wrapBounds.width / 2;
+      const radius = Math.max(wrapBounds.width / 2, 1);
+      const transforms = items.map((item) => {
+        const bounds = item.getBoundingClientRect();
+        const position = (bounds.left + bounds.width / 2 - center) / radius;
+        const distance = Math.min(Math.abs(position), 1);
+
+        return {
+          rotation: `${-position * 28}deg`,
+          depth: `${-distance * 56}px`,
+          scale: (1 - distance * 0.18).toFixed(3),
+          opacity: (1 - distance * 0.18).toFixed(3),
+        };
+      });
+
+      items.forEach((item, index) => {
+        const transform = transforms[index];
+        item.style.setProperty('--marquee-rotation', transform.rotation);
+        item.style.setProperty('--marquee-depth', transform.depth);
+        item.style.setProperty('--marquee-scale', transform.scale);
+        item.style.setProperty('--marquee-opacity', transform.opacity);
+      });
+
+      frameId = requestAnimationFrame(update);
+    }
+
+    function start() {
+      if (isVisible && !isPaused && !isHovered && !document.hidden && !frameId) {
+        frameId = requestAnimationFrame(update);
+      }
+    }
+
+    function stop() {
+      if (frameId) {
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) start();
+      else stop();
+    });
+    observer.observe(wrap);
+
+    wrap.addEventListener('mouseenter', () => {
+      isHovered = true;
+      stop();
+    });
+    wrap.addEventListener('mouseleave', () => {
+      isHovered = false;
+      start();
+    });
+    toggle.addEventListener('click', () => {
+      isPaused = !isPaused;
+      wrap.classList.toggle('is-paused', isPaused);
+      toggle.textContent = isPaused ? 'Resume logos' : 'Pause logos';
+      if (isPaused) stop();
+      else start();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
     });
   }
 

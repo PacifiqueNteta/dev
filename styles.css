@@ -248,7 +248,8 @@ section{ position: relative; }
 /* ---------- 6. Hero ---------- */
 .hero{
   position: relative;
-  min-height: 100vh;
+  min-height: 76vh;
+  min-height: 76dvh;
   display: flex; align-items: center;
   overflow: hidden;
   background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -277,7 +278,8 @@ section{ position: relative; }
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .80fr);
   align-items: flex-end;
   gap: 30px;
-  min-height: calc(100vh - var(--header-h));
+  min-height: calc(70vh - var(--header-h));
+  min-height: calc(70dvh - var(--header-h));
   padding-top: 40px;
   max-width: 100%;        
   margin-left: 0;         
@@ -327,7 +329,8 @@ section{ position: relative; }
 
 .hero-image{align-self: end; max-width: 550px; }
 .hero-image img{
-  max-height: 100vh;
+  max-height: 58vh;
+  max-height: 58dvh;
   margin-left: auto;
   border-radius: var(--radius-lg);
   object-fit: cover;
@@ -1201,7 +1204,7 @@ section{ position: relative; }
   .hero-content{ margin: 0 auto; padding-bottom: 20px; }
   .hero-buttons, .hero-socials{ justify-content: center; }
   .hero-image{ order: -1; align-self: center; }
-  .hero-image img{ max-height: 46vh; margin: 0 auto; }
+  .hero-image img{ max-height: 46vh; max-height: 46dvh; margin: 0 auto; }
   .services-grid, .stats-grid{ grid-template-columns: 1fr; }
   .portfolio-grid{ grid-template-columns: 1fr 1fr; }
   .pricing-grid{ grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
